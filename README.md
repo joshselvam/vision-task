@@ -15,7 +15,7 @@ This repository demonstrates a small web application that displays a Chuck Norri
 ### 1) Build the Docker image
 
 ```bash
-cd d:/repos/vision-task
+cd  vision-task
 docker build -t chuck-norris-app .
 ```
 
@@ -26,15 +26,6 @@ docker run --rm -p 8080:80 chuck-norris-app
 ```
 
 Then open: http://localhost:8080
-
-> **Note:** If port `8080` is already in use on your machine, use a different host port:
->
-> ```bash
-docker run --rm -p 8081:80 chuck-norris-app
-```
->
-> Then open: http://localhost:8081
-
 ---
 
 ## 🧱 Project Structure
