@@ -1,0 +1,33 @@
+---
+- name: Deploy Chuck Norris Joke App (Docker)
+  hosts: all
+  become: true
+  tasks:
+    - name: Ensure Docker is installed
+      ansible.builtin.package:
+        name: docker
+        state: present
+
+    - name: Ensure Docker service is running
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Build Docker image for the app
+      community.docker.docker_image:
+        name: chuck-norris-app
+        source: build
+        build:
+          path: "{{ playbook_dir }}/.."
+          dockerfile: "Dockerfile"
+        force_source: true
+
+    - name: Run app container
+      community.docker.docker_container:
+        name: chuck-norris-app
+        image: chuck-norris-app:latest
+        state: started
+        restart_policy: unless-stopped
+        published_ports:
+          - "8080:80"
